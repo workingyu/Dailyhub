@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DailyHub</title>
+    <link rel="stylesheet"
+      href="{{ url_for('static',
+      filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>DailyHub</h1>
+
+    <h2>天气</h2>
+
+    <p>{{ weather }}</p>
+
+    <h2>国际新闻</h2>
+
+    <ul>
+    {% for item in world_news %}
+        <li>
+            <a href="{{ item.link }}">
+                {{ item.title }}
+            </a>
+
+            <br>
+
+            {{ item.zh }}
+        </li>
+    {% endfor %}
+    </ul>
+
+    <h2>科技新闻</h2>
+
+    <ul>
+        {% for item in tech_news %}
+        <li>
+            <a href="{{ item.link }}">
+                {{ item.title }}
+            </a>
+
+            <br>
+
+            {{ item.zh }}
+        </li>
+        {% endfor %}
+    </ul>
+
+    <h2>汇率</h2>
+
+<p>美元/日元：{{ rates.USDJPY }}</p>
+
+<p>美元/人民币：{{ rates.USDCNY }}</p>
+
+<p>日元/人民币：{{ rates.CNYJPY }}</p>
+
+</body>
+</html>
